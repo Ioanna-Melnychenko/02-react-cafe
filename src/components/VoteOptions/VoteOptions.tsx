@@ -5,9 +5,10 @@ import type { VoteType } from "../../types/votes";
 interface VoteOptionsProps {
   onVote: (type: VoteType) => void;
   onReset: () => void;
+  canReset: boolean;
 }
 
-export default function VoteOptions({onVote, onReset}:VoteOptionsProps) {
+export default function VoteOptions({onVote, onReset, canReset}:VoteOptionsProps) {
 
 
   return (
@@ -15,7 +16,7 @@ export default function VoteOptions({onVote, onReset}:VoteOptionsProps) {
       <button className={css.button} onClick={()=>onVote("good")}>Good</button>
       <button className={css.button} onClick={()=>onVote("neutral")}>Neutral</button>
       <button className={css.button} onClick={()=>onVote("bad")}>Bad</button>
-      <button className={`${css.button} ${css.reset}`} onClick={onReset}>Reset</button>
+      {canReset && <button className={`${css.button} ${css.reset}`} onClick={onReset}>Reset</button>}
     </div>
   );
 }
